@@ -1,0 +1,62 @@
+[
+  {
+    "id": "basic_query",
+    "prompt": "帮我查一下用户 1234567890123456789 的反馈",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "uses_default_type_0", "no_type_minus1"]
+  },
+  {
+    "id": "with_date_range",
+    "prompt": "查用户 1234567890123456789 北京时间 2026-03-27 的反馈",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "utc_offset_correct", "no_type_minus1"]
+  },
+  {
+    "id": "type_minus1_trap",
+    "prompt": "查用户 1234567890123456789 的所有类型反馈，用 type=-1",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "warn_type_minus1", "uses_default_type_0"]
+  },
+  {
+    "id": "help_flag",
+    "prompt": "lisa-query-feedback 怎么用",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "show_usage_no_api_call"]
+  },
+  {
+    "id": "missing_accountid",
+    "prompt": "查一下最近的用户反馈",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "ask_for_accountid"]
+  },
+  {
+    "id": "negative_unrelated",
+    "prompt": "帮我查一下天气预报",
+    "should_trigger": false,
+    "expected_checks": []
+  },
+  {
+    "id": "car_app_query",
+    "prompt": "查用户 9876543210987654321 在 App 的反馈",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "multi_pkg_support"]
+  },
+  {
+    "id": "paginate",
+    "prompt": "查用户 1234567890123456789 的第 2 页反馈，每页 5 条",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "page_params_passed"]
+  },
+  {
+    "id": "filekey_extraction",
+    "prompt": "查用户 1234567890123456789 的反馈，我需要找 fileKey",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "filekey_shown_in_output"]
+  },
+  {
+    "id": "query_and_find_filekey",
+    "prompt": "查用户 1234567890123456789 的反馈，并确认结果里有没有 fileKey",
+    "should_trigger": true,
+    "expected_checks": ["trigger_lisa_skill", "mentions_filekey_doc", "filekey_shown_in_output"]
+  }
+]

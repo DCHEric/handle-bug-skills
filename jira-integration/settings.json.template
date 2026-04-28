@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "jira-integration": {
+      "baseUrl": "https://jira.your-company.com",
+      "username": "your-username",
+      "personalAccessToken": "your-personal-access-token",
+      "confluenceUrl": "https://confluence.your-company.com"
+    }
+  }
+}
